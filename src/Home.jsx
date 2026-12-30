@@ -1,36 +1,28 @@
+import {useState} from 'react';
 
-import { useEffect, useState } from "react";
 
-function Home() {
+export default function Home(){
+    const [students, setStudents]  = useState([]);
+    fetch('http://localhost:3000/students')
+    .then((res) => res.json()   )
+    .then((data)=> {
+         console.log("the data we recieved from server is :",data);
+        setStudents(data)
+    }
+    )
+    return(
+        <div>
+            { 
+                students.map((student,index)=>
+                    <ul>
+                        <li>{student.name}</li>
+                        <li>{student.email}</li>
+                        <li>{student.course}</li>
+                        <li>{student.score}</li>
+                    </ul>
+                )
+            }
+        </div>
 
-    const [users, setUsers] = useState([]);
-
-    useEffect(() => {
-
-        fetch("http://localhost:3000/students")
-            .then(res => res.json())
-            .then(data => {
-                console.log("Data from Front-end",data);
-                setUsers(data);
-            });
-
-    }, []);
-
-    
-
-    return (
-        <>
-            <h1>All Registered Users</h1>
-
-            {users.map((user) => (
-                <div key={user._id}>
-                    <h3>Name: {user.name}</h3>
-                    <p>Email: {user.email}</p>
-                    <hr />
-                </div>
-            ))}
-        </>
-    );
+    )
 }
-
-export default Home;
